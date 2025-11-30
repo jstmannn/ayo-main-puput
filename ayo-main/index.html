@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pertanyaan Spesial</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Floating hearts background */
+    .heart {
+      position: absolute;
+      font-size: 24px;
+      opacity: 0;
+      animation: float 6s ease-in infinite;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.8;
+      }
+      90% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .card {
+      width: 90%;
+      max-width: 420px;
+      text-align: center;
+      padding: 35px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3),
+                  0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+      backdrop-filter: blur(20px);
+      color: #333;
+      animation: slideIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      z-index: 10;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.8);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .gif-container {
+      width: 100%;
+      height: 200px;
+      border-radius: 16px;
+      margin-bottom: 20px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    .gif {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 16px;
+    }
+
+    .emoji-decoration {
+      font-size: 48px;
+      margin: 15px 0;
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    h2 {
+      font-size: 22px;
+      margin: 20px 0;
+      color: #667eea;
+      font-weight: 700;
+      line-height: 1.5;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .buttons-container {
+      position: relative;
+      height: 80px;
+      margin: 30px 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .btn {
+      padding: 14px 32px;
+      border: none;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .btn:active::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    #yesBtn {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      position: relative;
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.1) rotate(-2deg);
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+    }
+
+    #noBtn {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      color: white;
+      position: absolute;
+      transition: all 0.1s ease-out;
+    }
+
+    #noBtn:hover {
+      transform: scale(1.05);
+    }
+
+    .message-box {
+      margin-top: 25px;
+      padding: 25px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      animation: slideUp 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .message-box p {
+      font-size: 18px;
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+
+    .success-emoji {
+      font-size: 64px;
+      margin: 10px 0;
+      animation: spin 1s ease-in-out;
+    }
+
+    @keyframes spin {
+      0% { transform: scale(0) rotate(0deg); }
+      50% { transform: scale(1.2) rotate(180deg); }
+      100% { transform: scale(1) rotate(360deg); }
+    }
+
+    .links {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 15px;
+    }
+
+    .links a {
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 50px;
+      background: white;
+      color: #667eea;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .links a:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+      background: #f093fb;
+      color: white;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .counter {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #888;
+      font-weight: 500;
+    }
+
+    /* Music Button */
+    .music-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      font-size: 28px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    .music-btn:hover {
+      transform: scale(1.1) rotate(10deg);
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+    }
+
+    .music-btn:active {
+      transform: scale(0.95);
+    }
+
+    .music-btn.playing {
+      animation: rotate 3s linear infinite, pulse 2s ease-in-out infinite;
+    }
+
+    .music-icon {
+      display: inline-block;
+      transition: transform 0.3s ease;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+      }
+      50% {
+        box-shadow: 0 6px 30px rgba(102, 126, 234, 0.8), 0 0 0 10px rgba(102, 126, 234, 0.1);
+      }
+    }
+
+    @keyframes rotate {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .sparkle {
+      position: absolute;
+      font-size: 20px;
+      pointer-events: none;
+      animation: sparkleAnim 1s ease-out forwards;
+    }
+
+    @keyframes sparkleAnim {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0);
+      }
+      50% {
+        transform: scale(1.5);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(0);
+      }
+    }
+
+    /* Confetti effect */
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background: #f0f;
+      position: absolute;
+      animation: confetti-fall 3s linear forwards;
+    }
+
+    @keyframes confetti-fall {
+      to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating hearts background -->
+  <div id="heartsContainer"></div>
+
+  <div class="card">
+    <div class="gif-container">
+      <img src="assets/bubu-dudu.gif"
+           alt="Cute gif" 
+           class="gif"
+           onerror="this.src='https://via.placeholder.com/400x200/667eea/ffffff?text=🎮+Brawl+Stars'">
+    </div>
+
+    <div class="emoji-decoration">🎮✨</div>
+
+    <!-- Music Player Button -->
+    <button id="musicBtn" class="music-btn" title="Play Music">
+      <span class="music-icon">🎵</span>
+    </button>
+
+    <h2>Malem Puput, mau main Brawl sama Rohman nggak?</h2>
+
+    <div class="buttons-container">
+      <button id="yesBtn" class="btn">Iya Dong! 💜</button>
+      <button id="noBtn" class="btn">Tidak</button>
+    </div>
+
+    <div class="counter">
+      <span id="escapeCounter"></span>
+    </div>
+
+    <div id="messageBox" class="message-box hidden">
+      <div class="success-emoji">🎉</div>
+      <p>Yeayy! DM Instagram aku ya cantik! 💕</p>
+      <div class="links">
+        <a href="https://wa.me/628xxxxxxxxxxx" target="_blank">
+          <span>📱</span> WhatsApp
+        </a>
+        <a href="https://instagram.com/username_ig" target="_blank">
+          <span>📸</span> Instagram
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const messageBox = document.getElementById('messageBox');
+    const card = document.querySelector('.card');
+    const escapeCounter = document.getElementById('escapeCounter');
+    const heartsContainer = document.getElementById('heartsContainer');
+    const musicBtn = document.getElementById('musicBtn');
+    
+    let escapeCount = 0;
+    let yesBtnSize = 1;
+    let isPlaying = false;
+
+    // Audio element
+    const audio = new Audio('assets/bunga-ditaman.mp3');
+    audio.loop = true;
+    audio.volume = 0.5;
+
+    // Music button functionality
+    musicBtn.addEventListener('click', () => {
+      if (isPlaying) {
+        audio.pause();
+        musicBtn.classList.remove('playing');
+        musicBtn.querySelector('.music-icon').textContent = '🎵';
+        isPlaying = false;
+      } else {
+        audio.play().catch(err => {
+          console.log('Audio playback failed:', err);
+          alert('Tidak bisa memutar musik. Coba klik lagi! 🎵');
+        });
+        musicBtn.classList.add('playing');
+        musicBtn.querySelector('.music-icon').textContent = '🎶';
+        isPlaying = true;
+      }
+    });
+
+    // Create floating hearts
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.innerHTML = ['💜', '💖', '💕', '✨', '🎮'][Math.floor(Math.random() * 5)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDelay = Math.random() * 3 + 's';
+      heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+      heartsContainer.appendChild(heart);
+      
+      setTimeout(() => heart.remove(), 6000);
+    }
+
+    setInterval(createHeart, 500);
+
+    // Create confetti
+    function createConfetti() {
+      const colors = ['#667eea', '#764ba2', '#f093fb', '#f5576c', '#ffd700'];
+      for (let i = 0; i < 50; i++) {
+        setTimeout(() => {
+          const confetti = document.createElement('div');
+          confetti.className = 'confetti';
+          confetti.style.left = Math.random() * 100 + '%';
+          confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+          confetti.style.top = '-10px';
+          document.body.appendChild(confetti);
+          
+          setTimeout(() => confetti.remove(), 3000);
+        }, i * 30);
+      }
+    }
+
+    // Create sparkle effect
+    function createSparkle(x, y) {
+      const sparkle = document.createElement('div');
+      sparkle.className = 'sparkle';
+      sparkle.innerHTML = '✨';
+      sparkle.style.left = x + 'px';
+      sparkle.style.top = y + 'px';
+      sparkle.style.setProperty('--tx', (Math.random() - 0.5) * 100 + 'px');
+      sparkle.style.setProperty('--ty', (Math.random() - 0.5) * 100 + 'px');
+      document.body.appendChild(sparkle);
+      
+      setTimeout(() => sparkle.remove(), 1000);
+    }
+
+    // Yes button click
+    yesBtn.addEventListener('click', (e) => {
+      createConfetti();
+      createSparkle(e.clientX, e.clientY);
+      
+      setTimeout(() => {
+        messageBox.classList.remove('hidden');
+        yesBtn.style.display = 'none';
+        noBtn.style.display = 'none';
+        escapeCounter.style.display = 'none';
+      }, 500);
+    });
+
+    // No button escape behavior
+    card.addEventListener('mousemove', (e) => {
+      const rect = noBtn.getBoundingClientRect();
+      const cardRect = card.getBoundingClientRect();
+      const btnCenterX = rect.left + rect.width / 2;
+      const btnCenterY = rect.top + rect.height / 2;
+      const distX = e.clientX - btnCenterX;
+      const distY = e.clientY - btnCenterY;
+      const distance = Math.sqrt(distX * distX + distY * distY);
+
+      if (distance < 100) {
+        escapeCount++;
+        escapeCounter.textContent = `Tombol "Tidak" kabur ${escapeCount}x 😄`;
+        
+        // Make Yes button bigger
+        yesBtnSize += 0.05;
+        yesBtn.style.transform = `scale(${Math.min(yesBtnSize, 1.5)})`;
+        
+        // Random position for No button
+        const maxX = cardRect.width - rect.width - 40;
+        const maxY = 80;
+        const newX = Math.random() * maxX;
+        const newY = Math.random() * maxY;
+        
+        noBtn.style.left = newX + 'px';
+        noBtn.style.top = newY + 'px';
+        
+        createSparkle(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      }
+    });
+
+    // Mobile touch support
+    noBtn.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      escapeCount++;
+      escapeCounter.textContent = `Tombol "Tidak" kabur ${escapeCount}x 😄`;
+      
+      yesBtnSize += 0.1;
+      yesBtn.style.transform = `scale(${Math.min(yesBtnSize, 1.5)})`;
+      
+      const cardRect = card.getBoundingClientRect();
+      const rect = noBtn.getBoundingClientRect();
+      const maxX = cardRect.width - rect.width - 40;
+      const maxY = 80;
+      const newX = Math.random() * maxX;
+      const newY = Math.random() * maxY;
+      
+      noBtn.style.left = newX + 'px';
+      noBtn.style.top = newY + 'px';
+    });
+  </script>
+</body>
+</html>
